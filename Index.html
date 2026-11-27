@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101412">
+<title>Instrument.com | Muzički oglasi</title>
+<meta name="description" content="Kupuj i prodaji muzičke instrumente širom Balkana.">
+
+<style>
+:root {
+ --crna:#101412;
+ --tamna:#19221d;
+ --zelena:#10b981;
+ --bijela:#fff;
+ --siva:#9ca3af;
+ --pozadina:#f3f5f4;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+ font-family:Arial,sans-serif;
+ background:var(--pozadina);
+ color:var(--crna);
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+
+header {
+ background:var(--crna);
+ color:white;
+ padding:17px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+}
+.logo {
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+.logo span {color:var(--zelena)}
+nav {display:flex;align-items:center;gap:25px}
+nav a {
+ color:#d1d5db;
+ text-decoration:none;
+ font-size:14px;
+}
+nav a:hover {color:var(--zelena)}
+.dugme {
+ border:0;
+ border-radius:9px;
+ padding:12px 18px;
+ font-weight:bold;
+}
+.zeleno {background:var(--zelena);color:white}
+.zeleno:hover {background:#059669}
+
+/* POZADINSKA FOTOGRAFIJA */
+.hero {
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ min-height:440px;
+ padding:85px 6%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:white;
+ background:var(--crna);
+}
+.hero::before {
+ content:"";
+ position:absolute;
+ z-index:-2;
+ inset:-18px;
+ background-image:url("https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=2000&q=85");
+ background-size:cover;
+ background-position:center;
+ filter:blur(7px);
+ transform:scale(1.04);
+}
+.hero::after {
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ background:linear-gradient(120deg,rgba(8,15,11,.90),rgba(8,25,17,.79),rgba(8,15,11,.91));
+}
+.hero-content {width:100%;max-width:850px}
+.tag {
+ color:#34d399;
+ font-size:12px;
+ letter-spacing:3px;
+ font-weight:bold;
+}
+.hero h1 {
+ font-size:clamp(37px,6vw,64px);
+ margin:22px 0 15px;
+ letter-spacing:-2px;
+}
+.hero h1 span {color:var(--zelena)}
+.hero p {
+ color:#e5e7eb;
+ line-height:1.8;
+ font-size:16px;
+}
+.pretraga {
+ display:flex;
+ max-width:680px;
+ margin:30px auto 0;
+ background:white;
+ padding:6px;
+ border-radius:12px;
+ gap:5px;
+}
+.pretraga input {
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ padding:14px;
+ color:#111;
+ border-radius:8px;
+}
+
+/* GLAVNI SADRŽAJ */
+.glavni {
+ max-width:1400px;
+ margin:auto;
+ padding:45px 6%;
+}
+.naslov {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:24px;
+}
+.naslov h2 {font-size:25px}
+
+/* KATEGORIJE */
+.kategorije {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:16px;
+}
+.kategorija {
+ background:white;
+ border:1px solid #e5e7eb;
+ border-radius:15px;
+ overflow:hidden;
+ text-align:center;
+ cursor:pointer;
+ transition:.25s;
+}
+.kategorija:hover,.kategorija.aktivna {
+ border-color:var(--zelena);
+ transform:translateY(-4px);
+ box-shadow:0 8px 22px #05966920;
+}
+.slika-kategorije {
+ width:100%;
+ height:145px;
+ display:block;
+ object-fit:cover;
+ background:#26352d;
+}
+.kategorija strong {
+ display:block;
+ padding:16px 8px 19px;
+ font-size:16px;
+}
+
+/* OGLASI */
+.proizvodi {
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+.proizvod {
+ background:white;
+ border:1px solid #e5e7eb;
+ border-radius:13px;
+ overflow:hidden;
+ transition:.2s;
+}
+.proizvod:hover {transform:translateY(-4px)}
+.slika-proizvoda {
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ background:#26352d;
+ display:block;
+}
+.proizvod-info {padding:16px}
+.proizvod-info h3 {font-size:16px;margin-bottom:9px}
+.lokacija {font-size:12px;color:#777}
+.cijena {
+ color:#059669;
+ font-size:19px;
+ font-weight:800;
+ margin-top:13px;
+}
+.prazno {
+ grid-column:1/-1;
+ padding:55px 20px;
+ text-align:center;
+ background:white;
+ border:1px solid #e5e7eb;
+ border-radius:14px;
+}
+.prazno h3 {
+ font-size:19px;
+ margin-bottom:10px;
+}
+.prazno p {
+ color:#6b7280;
+ line-height:1.6;
+ font-size:14px;
+}
+
+/* POZIV NA OBJAVU */
+.poziv {
+ margin:25px 6% 55px;
+ padding:45px 20px;
+ background:linear-gradient(120deg,#101412,#1b3026);
+ color:white;
+ text-align:center;
+ border-radius:16px;
+}
+.poziv h2 {font-size:27px;margin-bottom:12px}
+.poziv p {color:#cbd5d1;margin-bottom:22px}
+
+/* PODNOŽJE */
+footer {
+ background:var(--crna);
+ color:#aab3ad;
+ padding:32px 6%;
+ text-align:center;
+ font-size:13px;
+}
+footer strong {color:white}
+
+/* OBRAZAC */
+.modal {
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#000b;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.modal.otvoren {display:flex}
+.modal-sadrzaj {
+ background:white;
+ border-radius:16px;
+ padding:25px;
+ width:100%;
+ max-width:440px;
+ max-height:90vh;
+ overflow-y:auto;
+}
+.modal-sadrzaj h2 {margin-bottom:18px}
+.modal-sadrzaj input,
+.modal-sadrzaj select {
+ width:100%;
+ padding:13px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ margin-bottom:12px;
+}
+.modal-dugmad {display:flex;gap:10px}
+.modal-dugmad button {flex:1}
+
+@media(max-width:900px) {
+ .proizvodi {grid-template-columns:repeat(2,1fr)}
+ .kategorije {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px) {
+ header {padding:14px 5%}
+ .logo {font-size:21px}
+ nav {gap:8px}
+ nav a {display:none}
+ nav .dugme {padding:10px;font-size:12px}
+ .hero {min-height:410px;padding:65px 5%}
+ .hero h1 {font-size:39px}
+ .hero p {font-size:14px}
+ .pretraga {flex-direction:column;background:transparent}
+ .pretraga input {padding:15px}
+ .pretraga button {padding:14px}
+ .glavni {padding:32px 5%}
+ .naslov h2 {font-size:21px}
+ .kategorije {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
+ .slika-kategorije {height:115px}
+ .kategorija strong {
+  font-size:14px;
+  padding:14px 5px;
+ }
+ .proizvodi {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
+ .slika-proizvoda {height:130px}
+ .proizvod-info {padding:11px}
+ .proizvod-info h3 {font-size:14px}
+ .cijena {font-size:16px}
+ .poziv {margin:15px 5% 35px;padding:35px 15px}
+ .poziv h2 {font-size:23px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">INSTRUMENT<span>.</span></div>
+ <nav>
+  <a href="#kategorije">Kategorije</a>
+  <a href="#oglasi">Oglasi</a>
+  <button class="dugme zeleno" onclick="otvori()">+ Objavi oglas</button>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="hero-content">
+  <div class="tag">MUZIČKI OGLASI • CIJELI BALKAN</div>
+  <h1>Pronađi svoj <span>zvuk.</span></h1>
+  <p>Kupuj, prodaji i otkrij muzičke instrumente.<br>
+  Sve na jednom mjestu.</p>
+
+  <div class="pretraga">
+   <input id="pretraga" type="search"
+   placeholder="Šta tražiš? Harmonika, gitara, klavijatura..."
+   oninput="prikaziOglase()">
+   <button class="dugme zeleno" onclick="prikaziOglase()">Pretraži</button>
+  </div>
+ </div>
+</section>
+
+<section class="glavni" id="kategorije">
+ <div class="naslov">
+  <h2>Kategorije instrumenata</h2>
+ </div>
+
+ <div class="kategorije">
+
+  <div class="kategorija aktivna" onclick="filtriraj('Sve',this)">
+   <img class="slika-kategorije"
+   src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=700&q=85"
+   alt="Muzički instrumenti" loading="lazy">
+   <strong>Svi oglasi</strong>
+  </div>
+
+  <div class="kategorija" onclick="filtriraj('Harmonike',this)">
+   <img class="slika-kategorije"
+   src="https://goughanddavy.co.uk/cdn/shop/products/hohner-gal-bravo-iii-72-03_1024x1024.jpg?v=1660222263"
+   alt="Hohner harmonika" loading="lazy">
+   <strong>Harmonike</strong>
+  </div>
+
+  <div class="kategorija" onclick="filtriraj('Klavijature',this)">
+   <img class="slika-kategorije"
+   src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=700&q=85"
+   alt="Klavijatura" loading="lazy">
+   <strong>Klavijature</strong>
+  </div>
+
+  <div class="kategorija" onclick="filtriraj('Gitare',this)">
+   <img class="slika-kategorije"
+   src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=700&q=85"
+   alt="Gitara" loading="lazy">
+   <strong>Gitare</strong>
+  </div>
+
+  <div class="kategorija" onclick="filtriraj('Bubnjevi',this)">
+   <img class="slika-kategorije"
+   src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=85"
+   alt="Komplet bubnjeva" loading="lazy">
+   <strong>Bubnjevi</strong>
+  </div>
+
+  <div class="kategorija" onclick="filtriraj('Ozvučenje',this)">
+   <img class="slika-kategorije"
+   src="https://images.unsplash.com/photo-1593078166032-9e9b3e9f9f2e?auto=format&fit=crop&w=700&q=85"
+   alt="Zvučnici i mikseta" loading="lazy">
+   <strong>Ozvučenje</strong>
+  </div>
+
+  <div class="kategorija" onclick="filtriraj('Mikrofoni',this)">
+   <img class="slika-kategorije"
+   src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=85"
+   alt="Mikrofon" loading="lazy">
+   <strong>Mikrofoni</strong>
+  </div>
+
+  <div class="kategorija" onclick="filtriraj('Ostalo',this)">
+   <img class="slika-kategorije"
+   src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=85"
+   alt="Ostala muzička oprema" loading="lazy">
+   <strong>Ostala oprema</strong>
+  </div>
+
+ </div>
+</section>
+
+<section class="glavni" id="oglasi" style="padding-top:5px">
+ <div class="naslov">
+  <h2>Najnoviji oglasi</h2>
+  <span style="color:#059669;font-size:13px">Oglasi sa Balkana</span>
+ </div>
+ <div class="proizvodi" id="proizvodi"></div>
+</section>
+
+<section class="poziv">
+ <h2>Prodaješ muzički instrument?</h2>
+ <p>Objavi oglas i pronađi kupca širom Balkana.</p>
+ <button class="dugme zeleno" onclick="otvori()">+ Objavi besplatan oglas</button>
+</section>
+
+<footer>
+ <strong>INSTRUMENT.COM</strong>
+ <p style="margin-top:10px">Muzički instrumenti. Jedno mjesto. Cijeli Balkan.</p>
+ <p style="margin-top:12px">© 2026 Instrument.com</p>
+</footer>
+
+<div class="modal" id="modal">
+ <div class="modal-sadrzaj">
+  <h2>Objavi novi oglas</h2>
+
+  <input id="naziv" placeholder="Naziv instrumenta">
+
+  <select id="kategorija">
+   <option>Harmonike</option>
+   <option>Klavijature</option>
+   <option>Gitare</option>
+   <option>Bubnjevi</option>
+   <option>Ozvučenje</option>
+   <option>Mikrofoni</option>
+   <option>Ostalo</option>
+  </select>
+
+  <input id="cijena" type="number" placeholder="Cijena u EUR">
+  <input id="mjesto" placeholder="Grad i država">
+
+  <div class="modal-dugmad">
+   <button class="dugme" style="background:#eee" onclick="zatvori()">Zatvori</button>
+   <button class="dugme zeleno" onclick="dodajOglas()">Objavi oglas</button>
+  </div>
+
+  <p style="font-size:11px;color:#888;margin-top:14px">
+   Oglasi su trenutno privremeni. Trajno čuvanje dodajemo u sljedećoj fazi.
+  </p>
+ </div>
+</div>
+
+<script>
+/* PRAZNA LISTA - NEMA PROBNIH OGLASA */
+const oglasi = [];
+
+/* FOTOGRAFIJE KATEGORIJA */
+const slikeKategorija = {
+ "Harmonike":"https://goughanddavy.co.uk/cdn/shop/products/hohner-gal-bravo-iii-72-03_1024x1024.jpg?v=1660222263",
+ "Klavijature":"https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=700&q=85",
+ "Gitare":"https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=700&q=85",
+ "Bubnjevi":"https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=700&q=85",
+ "Ozvučenje":"https://images.unsplash.com/photo-1593078166032-9e9b3e9f9f2e?auto=format&fit=crop&w=700&q=85",
+ "Mikrofoni":"https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=85",
+ "Ostalo":"https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=85"
+};
+
+let aktivnaKategorija="Sve";
+
+function siguranTekst(t){
+ return String(t).replace(/[&<>"']/g,c=>({
+ "&":"&amp;",
+ "<":"&lt;",
+ ">":"&gt;",
+ '"':"&quot;",
+ "'":"&#39;"
+ }[c]));
+}
+
+function prikaziOglase(){
+ const upit=document.getElementById("pretraga").value.toLowerCase();
+
+ const rezultat=oglasi.filter(o=>
+  (aktivnaKategorija==="Sve"||o.kategorija===aktivnaKategorija)&&
+  (o.naziv.toLowerCase().includes(upit)||
+   o.mjesto.toLowerCase().includes(upit)||
+   o.kategorija.toLowerCase().includes(upit))
+ );
+
+ const prikaz=document.getElementById("proizvodi");
+
+ if(!rezultat.length){
+  prikaz.innerHTML=`
+   <div class="prazno">
+    <h3>Još nema objavljenih oglasa</h3>
+    <p>Budi prvi koji će objaviti instrument na Instrument.com.</p>
+    <br>
+    <button class="dugme zeleno" onclick="otvori()">+ Objavi prvi oglas</button>
+   </div>`;
+  return;
+ }
+
+ prikaz.innerHTML=rezultat.map(o=>`
+  <article class="proizvod">
+   <img class="slika-proizvoda"
+    src="${slikeKategorija[o.kategorija] || slikeKategorija.Ostalo}"
+    alt="${siguranTekst(o.naziv)}"
+    loading="lazy">
+   <div class="proizvod-info">
+    <h3>${siguranTekst(o.naziv)}</h3>
+    <div class="lokacija">${siguranTekst(o.mjesto)} · ${siguranTekst(o.kategorija)}</div>
+    <div class="cijena">${Number(o.cijena).toLocaleString("de-DE")} €</div>
+   </div>
+  </article>
+ `).join("");
+}
+
+function filtriraj(kategorija,element){
+ aktivnaKategorija=kategorija;
+ document.querySelectorAll(".kategorija").forEach(e=>e.classList.remove("aktivna"));
+ element.classList.add("aktivna");
+ prikaziOglase();
+}
+
+function otvori(){
+ document.getElementById("modal").classList.add("otvoren");
+}
+
+function zatvori(){
+ document.getElementById("modal").classList.remove("otvoren");
+}
+
+function dodajOglas(){
+ const naziv=document.getElementById("naziv").value.trim();
+ const kategorija=document.getElementById("kategorija").value;
+ const cijena=Number(document.getElementById("cijena").value);
+ const mjesto=document.getElementById("mjesto").value.trim();
+
+ if(!naziv||!mjesto||!Number.isFinite(cijena)||cijena<=0){
+  alert("Molimo popuni sva polja i unesi ispravnu cijenu.");
+  return;
+ }
+
+ oglasi.unshift({naziv,kategorija,cijena,mjesto});
+
+ document.getElementById("pretraga").value="";
+ aktivnaKategorija="Sve";
+
+ document.querySelectorAll(".kategorija").forEach(e=>e.classList.remove("aktivna"));
+ document.querySelector(".kategorija").classList.add("aktivna");
+
+ prikaziOglase();
+ zatvori();
+
+ ["naziv","cijena","mjesto"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ document.getElementById("oglasi").scrollIntoView({behavior:"smooth"});
+ alert("Oglas je dodat u privremeni prikaz!");
+}
+
+prikaziOglase();
+</script>
+
+</body>
+</html>
